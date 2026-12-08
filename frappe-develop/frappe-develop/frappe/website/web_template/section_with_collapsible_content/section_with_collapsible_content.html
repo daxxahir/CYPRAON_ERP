@@ -1,0 +1,32 @@
+<div class="section-with-collapsible-content {{ 'align-center' if align == 'Center' else '' }}">
+	{%- if title -%}
+	<h2 class="section-title">{{ _(title) }}</h2>
+	{%- endif -%}
+	{%- if subtitle -%}
+	<p class="section-description">{{ _(subtitle) }}</p>
+	{%- endif -%}
+
+	<div class="collapsible-items">
+		{%- for item in items -%}
+		<details class="collapsible-item">
+			<summary class="collapsible-title">
+				<div class="collapsible-item-title">{{ _(item.title) }}</div>
+				<svg class="collapsible-icon" width="24" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+					<path class="vertical" d="M8 4V12" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+						stroke-linecap="round"
+						stroke-linejoin="round" />
+					<path class="horizontal" d="M4 8H12" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+						stroke-linecap="round"
+						stroke-linejoin="round" />
+				</svg>
+			</summary>
+			<div class="collapsible-content from-markdown">
+				<div>
+					{{ frappe.utils.md_to_html(_(item.content)) }}
+				</div>
+			</div>
+		</details>
+		{%- endfor -%}
+	</div>
+</div>
+

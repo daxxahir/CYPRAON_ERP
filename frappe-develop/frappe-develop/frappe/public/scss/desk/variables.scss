@@ -1,0 +1,105 @@
+@import "../espresso/colors";
+@import "../espresso/spacing";
+@import "../espresso/typography";
+@import "../espresso/shadows";
+@import "../espresso/borders";
+
+html {
+	font-size: 16px;
+}
+
+$border-color: var(--border-color);
+$code-color: var(--purple-600);
+
+$border-radius: var(--radius);
+$border-radius-lg: var(--radius-lg);
+
+$navbar-height: 48px;
+
+$body-color: var(--text-muted);
+$component-active-color: var(--fg-color);
+$component-active-bg: $gray-600;
+$link-color: var(--text-color);
+$link-hover-color: var(--text-color);
+
+$desk-colors: (
+	primary: $primary,
+	secondary: $gray-600,
+	success: #28a745,
+	info: #17a2b8,
+	warning: #ffc107,
+	danger: $danger,
+	light: $gray-100,
+	dark: $gray-800,
+);
+
+@function desk-color-text($name) {
+	@return if(index((warning, light), $name), $gray-900, #fff);
+}
+
+// modal
+$modal-content-bg: var(--modal-bg);
+$modal-content-border-width: 0;
+$modal-content-border-radius: var(--radius-xl);
+$modal-content-inner-border-radius: var(--radius-xl);
+$modal-content-box-shadow-xs: var(--elevation-xl);
+$modal-content-box-shadow-sm-up: var(--elevation-xl);
+$modal-dialog-margin-y-sm-up: 3rem;
+$modal-sm: 28rem;
+$modal-md: 32rem;
+$modal-lg: 48rem;
+$modal-xl: 72rem;
+
+// input
+$input-bg: var(--control-bg);
+$input-placeholder-color: var(--gray-500);
+$input-disabled-bg: var(--input-disabled-bg);
+$input-color: var(--text-color);
+$input-box-shadow: none;
+$input-focus-border-color: var(--gray-500);
+$input-btn-focus-width: 2px;
+$input-focus-box-shadow: 0 0 0 $input-btn-focus-width rgba($gray-600, 0.25);
+$input-transition: none;
+
+// mark
+$mark-bg: #fdf9af;
+$mark-padding: 0;
+
+// popover
+$enable-shadows: true;
+$popover-bg: var(--popover-bg);
+$popover-box-shadow: var(--shadow-2xl);
+$popover-body-padding-x: var(--padding-md);
+$popover-body-padding-y: var(--padding-md);
+
+$spacer: 14px;
+
+// the espresso 4px grid: .p-3 = 12px = .gap-3
+$spacers: (
+	0: 0,
+	1: 0.25rem,
+	2: 0.5rem,
+	3: 0.75rem,
+	4: 1rem,
+	5: 1.25rem,
+	6: 1.5rem,
+	7: 1.75rem,
+	8: 2rem,
+	10: 2.5rem,
+	12: 3rem,
+);
+
+$grid-breakpoints: (
+	xs: 0,
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	2xl: 1440px,
+) !default;
+
+@import "typography";
+@import "../common/base/variables";
+@import "../common/base/mixins";
+@import "css_variables";
+@import "dark";
