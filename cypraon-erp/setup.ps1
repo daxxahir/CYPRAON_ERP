@@ -23,6 +23,10 @@ $HttpPort = if ($EnvVars["HTTP_PORT"]) { $EnvVars["HTTP_PORT"] } else { "8081" }
 $FullImage = "${ImageName}:${ImageTag}"
 
 Write-Host "[1/4] Ensuring native Docker Engine is running in WSL2 (Ubuntu)..." -ForegroundColor Cyan
+$hasKeepAlive = Get-CimInstance Win32_Process -Filter "Name='wsl.exe'" | Where-Object { $_.CommandLine -like "*sleep infinity*" }
+if (-not $hasKeepAlive) {
+    Start-Process -WindowStyle Hidden -FilePath "wsl.exe" -ArgumentList "-d", "Ubuntu", "-u", "root", "-e", "sleep", "infinity"
+}
 wsl -d Ubuntu -u root -e bash -c "systemctl start docker && docker info --format '{{.ServerVersion}}'"
 if ($LASTEXITCODE -ne 0) {
     throw "Docker Engine inside WSL2 Ubuntu failed to start."
@@ -34,14 +38,17 @@ if ($LASTEXITCODE -ne 0) {
     throw "Docker image build failed."
 }
 
-Write-Host "[3/4] Starting unified Cypraon ERP containers..." -ForegroundColor Cyan
-wsl -d Ubuntu -u root -e bash -c "cd $WslErpDir && docker compose up -d"
+Write-Host "[3/4] Initializing database and site (avoiding worker deadlocks)..." -ForegroundColor Cyan
+wsl -d Ubuntu -u root -e bash -c "cd $WslErpDir && docker compose up -d create-site && docker compose logs -f create-site"
+if ($LASTEXITCODE -ne 0) {
+    throw "Site creation failed."
+}
+
+Write-Host "[4/4] Starting all Cypraon ERP services..." -ForegroundColor Cyan
+wsl -d Ubuntu -u root -e bash -c "cd $WslErpDir && docker compose up -d && docker compose ps"
 if ($LASTEXITCODE -ne 0) {
     throw "docker compose up failed."
 }
-
-Write-Host "[4/4] Waiting for site creation..." -ForegroundColor Cyan
-wsl -d Ubuntu -u root -e bash -c "cd $WslErpDir && docker compose logs -f create-site"
 
 Write-Host ""
 Write-Host "Cypraon ERP (Phase 1 + Phase 2) is ready!" -ForegroundColor Green
