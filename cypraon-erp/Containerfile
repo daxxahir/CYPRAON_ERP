@@ -29,8 +29,15 @@ RUN export NODE_OPTIONS="--max-old-space-size=1024" && \
     (cd apps/crm && yarn install --ignore-scripts --network-concurrency 1) && \
     cp -r /home/frappe/frappe-bench/assets /home/frappe/frappe-bench/sites/assets && \
     (cd apps/frappe && node esbuild --production --apps payments,india_compliance,hrms,crm,frappe_whatsapp) && \
+    for app in payments india_compliance hrms crm frappe_whatsapp; do \
+      if [ -d "sites/assets/$app/dist" ]; then \
+        rm -rf "apps/$app/$app/public/dist" && \
+        cp -r "sites/assets/$app/dist" "apps/$app/$app/public/dist"; \
+      fi; \
+      rm -rf "sites/assets/$app" && \
+      ln -s "/home/frappe/frappe-bench/apps/$app/$app/public" "sites/assets/$app"; \
+    done && \
     rm -rf /home/frappe/frappe-bench/assets && \
     mv /home/frappe/frappe-bench/sites/assets /home/frappe/frappe-bench/assets && \
     rm -rf apps/hrms/node_modules apps/crm/node_modules && \
-    chmod -R g=u apps/payments apps/india_compliance apps/hrms apps/crm apps/frappe_whatsapp && \
-    chmod -R g=u assets/india_compliance assets/hrms assets/assets.json 2>/dev/null || true
+    chmod -R g=u apps/payments apps/india_compliance apps/hrms apps/crm apps/frappe_whatsapp assets/assets.json 2>/dev/null || true
