@@ -1,0 +1,54 @@
+<template>
+  <CreateDocumentModal
+    v-if="showCreateDocumentModal"
+    v-model="showCreateDocumentModal"
+    :doctype="createDocumentDoctype"
+    :data="createDocumentData"
+    @callback="(data) => createDocumentCallback(data)"
+  />
+  <QuickEntryModal
+    v-if="showQuickEntryModal"
+    v-model="showQuickEntryModal"
+    v-bind="quickEntryProps"
+  />
+  <ChangePasswordModal
+    v-if="showChangePasswordModal"
+    v-model="showChangePasswordModal"
+  />
+  <AboutModal v-model="showAboutModal" />
+  <TrialFeedbackModal
+    v-if="showTrialFeedbackModal"
+    v-model="showTrialFeedbackModal"
+  />
+  <NoteViewModal v-if="showNoteView" />
+  <MentionHoverCard />
+  <FieldLayoutDialogContainer />
+  <CommandPalette />
+</template>
+<script setup>
+import CommandPalette from '@/components/CommandPalette/CommandPalette.vue'
+import FieldLayoutDialogContainer from '@/components/Modals/FieldLayoutDialogContainer.vue'
+import ChangePasswordModal from '@/components/Modals/ChangePasswordModal.vue'
+import CreateDocumentModal from '@/components/Modals/CreateDocumentModal.vue'
+import QuickEntryModal from '@/components/Modals/QuickEntryModal.vue'
+import AboutModal from '@/components/Modals/AboutModal.vue'
+import TrialFeedbackModal from '@/components/Modals/TrialFeedbackModal.vue'
+import NoteViewModal from '@/components/Modals/NoteViewModal.vue'
+import MentionHoverCard from '@/components/MentionHoverCard.vue'
+import { useNoteView } from '@/composables/noteView'
+import {
+  showCreateDocumentModal,
+  createDocumentDoctype,
+  createDocumentData,
+  createDocumentCallback,
+} from '@/composables/document'
+import {
+  showQuickEntryModal,
+  quickEntryProps,
+  showAboutModal,
+  showChangePasswordModal,
+  showTrialFeedbackModal,
+} from '@/composables/modals'
+
+const { show: showNoteView } = useNoteView()
+</script>
