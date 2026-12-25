@@ -34,11 +34,30 @@ F:\CYPRAON_ERP\
 - [Containerfile](file:///f:/CYPRAON_ERP/Containerfile) — Builds all Phase 1 + Phase 2 apps into `cypraon-erp:latest`.
 - [compose.yaml](file:///f:/CYPRAON_ERP/compose.yaml) — Full stack (`cypraon-erp`).
 - [.env](file:///f:/CYPRAON_ERP/.env) — Environment variables.
-- [setup.ps1](file:///f:/CYPRAON_ERP/setup.ps1) — Build & launch script.
+- [bench start](file:///f:/CYPRAON_ERP/setup.ps1) — Build & launch script.
+- [start.ps1](file:///f:/CYPRAON_ERP/start.ps1) / [stop.ps1](file:///f:/CYPRAON_ERP/stop.ps1) / [bench.ps1](file:///f:/CYPRAON_ERP/bench.ps1) — Everyday project control (`.\bench start|stop|status`).
+- [BLUEPRINT.md](file:///f:/CYPRAON_ERP/BLUEPRINT.md) — Architecture, Docker/WSL2 fundamentals, and cloning checklist.
 
 ## How to Run
-```powershell
-cd f:\CYPRAON_ERP
-.\setup.ps1
-```
+- **Start whole project (like `bench start`):**
+  ```powershell
+  cd f:\CYPRAON_ERP
+  .\bench start
+  ```
+  *(Or `.\start.ps1` — in Command Prompt inside `f:\CYPRAON_ERP`, `bench start` also works directly.)*
+- **Stop / Restart / Status:**
+  ```powershell
+  .\bench stop
+  .\bench restart
+  .\bench status
+  ```
+- **Run any Frappe bench command inside the container:**
+  ```powershell
+  .\bench --site cypraon.localhost list-apps
+  .\bench --site cypraon.localhost migrate
+  ```
+- **Full rebuild + fresh site setup:**
+  ```powershell
+  .\setup.ps1
+  ```
 Then open **http://cypraon.localhost:8081/desk** (or **http://cypraon.localhost:8081/crm** for Frappe CRM) and log in with `Administrator` / `admin`.

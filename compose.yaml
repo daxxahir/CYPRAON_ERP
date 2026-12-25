@@ -8,7 +8,8 @@ services:
       - bash
       - -c
       - |
-        bench flow-server setup || bench flow-server start || true
+        rm -f /home/frappe/frappe-bench/flow-server/daemon.pid /home/frappe/frappe-bench/flow-server/flow.sock
+        bench flow-server setup || true
         exec start.sh
     networks:
       - frappe_network
